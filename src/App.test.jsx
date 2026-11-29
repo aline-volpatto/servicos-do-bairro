@@ -172,3 +172,14 @@ it('rota desconhecida mostra 404', () => {
   renderAt('/qualquer-coisa');
   expect(screen.getByText(/Página não encontrada/)).toBeInTheDocument();
 });
+
+it('não perde letras quando a pessoa digita muito rápido', async () => {
+  const { fireEvent } = await import('@testing-library/react');
+  renderAt('/');
+  const input = screen.getByRole('searchbox');
+  // várias mudanças seguidas, sem esperar a URL atualizar entre elas
+  ['e', 'el', 'ele', 'elet', 'eletr', 'eletri', 'eletric'].forEach((value) => {
+    fireEvent.change(input, { target: { value } });
+  });
+  expect(input).toHaveValue('eletric');
+});

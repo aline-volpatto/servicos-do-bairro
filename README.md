@@ -3,14 +3,14 @@
 [![CI](https://github.com/aline-volpatto/servicos-do-bairro/actions/workflows/ci.yml/badge.svg)](https://github.com/aline-volpatto/servicos-do-bairro/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-19-149eca)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff)
-![Testes](https://img.shields.io/badge/testes-219%20passando-2b8a3e)
+![Testes](https://img.shields.io/badge/testes-220%20passando-2b8a3e)
 ![Feito com agentes de IA](https://img.shields.io/badge/feito%20com-agentes%20de%20IA-275a36)
 
 Catálogo de produtos e serviços oferecidos por moradores do **Parque Residencial Bosque da Mata** e do **BR Felice**
 (Tijucas/SC). O catálogo antes circulava como imagem; agora é um site pesquisável, acessível e com contato direto
 por WhatsApp ou telefone.
 
-🔗 **Site:** _adicionar o link do Netlify após o deploy_
+🔗 **Site:** https://servicosbosquedamata.netlify.app
 
 | Início | Profissional | Busca (tema escuro) | Telefone fixo (tema escuro) |
 |---|---|---|---|

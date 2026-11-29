@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SITE } from '../config.js';
 import { categories, professionals } from '../data/index.js';
@@ -13,15 +13,20 @@ import { pluralize } from '../utils/text.js';
 export function Home() {
   useDocumentTitle('');
   const [searchParams, setSearchParams] = useSearchParams();
-  const query = searchParams.get('q') ?? '';
+  const urlQuery = searchParams.get('q') ?? '';
+  // O campo tem estado próprio; a URL só acompanha. Assim nenhuma letra se perde
+  // quando a pessoa digita rápido (ou usa o corretor/“deslizar” do celular).
+  const [query, setQuery] = useState(urlQuery);
+
+  useEffect(() => {
+    if (query === urlQuery) return;
+    // replace: evita encher o histórico do navegador a cada letra digitada
+    setSearchParams(query ? { q: query } : {}, { replace: true });
+  }, [query, urlQuery, setSearchParams]);
+
   const { valid, value, error } = validateSearchTerm(query);
 
   const results = useMemo(() => (valid ? searchProfessionals(professionals, value) : []), [valid, value]);
-
-  function handleChange(next) {
-    // replace: evita encher o histórico do navegador a cada letra digitada
-    setSearchParams(next ? { q: next } : {}, { replace: true });
-  }
 
   return (
     <>
@@ -33,7 +38,7 @@ export function Home() {
         <p className="hero__subtitle">{SITE.subtitulo}</p>
       </header>
 
-      <SearchBar value={query} onChange={handleChange} error={error} />
+      <SearchBar value={query} onChange={setQuery} error={error} />
 
       {valid ? (
         <section aria-labelledby="resultados-titulo">

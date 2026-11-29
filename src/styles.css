@@ -77,9 +77,8 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-text);
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px var(--color-focus);
   border-radius: 6px;
 }
 
@@ -253,11 +252,12 @@ a {
   background: var(--color-surface);
   border: 2px solid var(--color-input-border);
   border-radius: 999px;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .search__field:focus-within {
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
 }
 
 .search__field--error {
@@ -280,8 +280,10 @@ a {
   padding: 0.75rem 0;
 }
 
-.search__field input:focus {
-  outline: none;
+.search__field input:focus,
+.search__field input:focus-visible {
+  outline: none; /* o destaque fica no campo inteiro (:focus-within), arredondado */
+  box-shadow: none;
 }
 
 .search__error {
