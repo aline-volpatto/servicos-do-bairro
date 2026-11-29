@@ -24,16 +24,48 @@ export function Layout() {
       <main id="conteudo" className="container">
         <Outlet />
       </main>
-      <footer className="footer">
-        <p>
-          {SITE.titulo} · {SITE.bairro}
-        </p>
-        <p className="footer__note">
-          Contatos exclusivamente de empreendedores residentes no BR Felice e no Bosque da Mata. Combine os detalhes
-          diretamente com o profissional.
-        </p>
-      </footer>
+      <Footer />
     </>
+  );
+}
+
+function ExternalLink({ href, children }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <span className="sr-only"> (abre em nova aba)</span>
+    </a>
+  );
+}
+
+function Footer() {
+  const { autora } = SITE;
+  const [portfolio] = autora.links;
+  return (
+    <footer className="footer">
+      <p>
+        {SITE.titulo} · {SITE.bairro}
+      </p>
+      <p className="footer__note">
+        Contatos exclusivamente de empreendedores residentes no BR Felice e no Bosque da Mata. Combine os detalhes
+        diretamente com o profissional.
+      </p>
+      <div className="footer__credits">
+        <p>
+          Desenvolvido por <ExternalLink href={portfolio.url}>{autora.nome}</ExternalLink>
+        </p>
+        <ul className="footer__links" aria-label={`Contatos de ${autora.nome}`}>
+          {autora.links.map((link) => (
+            <li key={link.url}>
+              <ExternalLink href={link.url}>{link.rotulo}</ExternalLink>
+            </li>
+          ))}
+        </ul>
+        <p className="footer__copyright">
+          © {new Date().getFullYear()} {autora.nome}. Os contatos listados pertencem aos respectivos profissionais.
+        </p>
+      </div>
+    </footer>
   );
 }
 

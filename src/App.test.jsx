@@ -94,7 +94,7 @@ describe('Página de categoria', () => {
   it('lista os profissionais da categoria', () => {
     renderAt('/categoria/serralheria');
     expect(screen.getByRole('heading', { level: 1, name: 'Serralheria' })).toBeInTheDocument();
-    const list = screen.getByRole('list');
+    const list = within(screen.getByRole('main')).getByRole('list');
     expect(within(list).getByRole('link', { name: /Toldomar/ })).toBeInTheDocument();
     expect(within(list).getByRole('link', { name: /Dirlei/ })).toBeInTheDocument();
   });
@@ -182,4 +182,18 @@ it('não perde letras quando a pessoa digita muito rápido', async () => {
     fireEvent.change(input, { target: { value } });
   });
   expect(input).toHaveValue('eletric');
+});
+
+it('rodapé mostra o crédito, os contatos da desenvolvedora e o copyright', () => {
+  renderAt('/');
+  const footer = screen.getByRole('contentinfo');
+  expect(within(footer).getByText(/Desenvolvido por/)).toBeInTheDocument();
+  const links = within(footer).getByRole('list', { name: /Contatos de Aline Volpatto/ });
+  for (const name of [/Portfólio/, /LinkedIn/, /GitHub/]) {
+    const link = within(links).getByRole('link', { name });
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(link.getAttribute('href')).toMatch(/^https:\/\//);
+  }
+  expect(footer).toHaveTextContent(`© ${new Date().getFullYear()} Aline Volpatto`);
 });
