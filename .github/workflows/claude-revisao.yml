@@ -1,0 +1,40 @@
+# A cada PR aberto/atualizado: agentes de segurança, UX/UI e revisor comentam o PR.
+name: Revisão dos agentes
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+concurrency:
+  group: revisao-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write
+
+jobs:
+  revisao:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          track_progress: true
+          claude_args: |
+            --allowedTools "Read,Glob,Grep,Bash(npm ci),Bash(npm run:*),Bash(npm test:*),Bash(npm audit:*),Bash(git diff:*),Bash(git log:*),Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
+          prompt: |
+            Revise o PR #${{ github.event.pull_request.number }} seguindo o CLAUDE.md.
+            Rode, nesta ordem, os subagentes "seguranca", "ux-ui" (só revisão, sem editar) e "revisor".
+            Publique UM comentário no PR com três seções (Segurança, UX/UI, Revisão de código) e o veredito final.
+            Não aprove, não faça merge e não altere arquivos.

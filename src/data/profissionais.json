@@ -1,0 +1,12 @@
+[
+  { "id": "1", "nome": "Carlos Souza", "categoria": "Eletricista", "telefone": "48999991234" },
+  { "id": "2", "nome": "João Pereira", "categoria": "Eletricista", "telefone": "48988882345" },
+  { "id": "3", "nome": "Maria Lima", "categoria": "Diarista", "telefone": "48977773456" },
+  { "id": "4", "nome": "Ana Ribeiro", "categoria": "Manicure", "telefone": "48966664567" },
+  { "id": "5", "nome": "Pedro Alves", "categoria": "Encanador", "telefone": "48955555678" },
+  { "id": "6", "nome": "Lúcia Martins", "categoria": "Costureira", "telefone": "48944446789" },
+  { "id": "7", "nome": "Roberto Dias", "categoria": "Pedreiro", "telefone": "48933337890" },
+  { "id": "8", "nome": "Sérgio Ramos", "categoria": "Jardineiro", "telefone": "48922228901" },
+  { "id": "9", "nome": "Fernanda Costa", "categoria": "Aulas particulares", "telefone": "48911119012" },
+  { "id": "10", "nome": "Bruna Oliveira", "categoria": "Diarista", "telefone": "4832650123" }
+]
