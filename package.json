@@ -2,6 +2,8 @@
   "name": "servicos-do-bairro",
   "private": true,
   "version": "1.0.0",
+  "description": "Lista de produtos e serviços dos moradores do Bosque da Mata e BR Felice — feito com agentes de IA",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
