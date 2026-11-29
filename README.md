@@ -3,7 +3,7 @@
 [![CI](https://github.com/aline-volpatto/servicos-do-bairro/actions/workflows/ci.yml/badge.svg)](https://github.com/aline-volpatto/servicos-do-bairro/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-19-149eca)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff)
-![Testes](https://img.shields.io/badge/testes-215%20passando-2b8a3e)
+![Testes](https://img.shields.io/badge/testes-219%20passando-2b8a3e)
 ![Feito com agentes de IA](https://img.shields.io/badge/feito%20com-agentes%20de%20IA-275a36)
 
 Catálogo de produtos e serviços oferecidos por moradores do **Parque Residencial Bosque da Mata** e do **BR Felice**
@@ -22,8 +22,10 @@ por WhatsApp ou telefone.
 - Página do profissional com cada telefone escrito por extenso:
   - **celular:** ícone do WhatsApp, que abre a conversa direto, e ícone de ligar;
   - **fixo:** só o ícone de ligar.
+- Logo redesenhado em SVG + tipografia (Cinzel e Marcellus, hospedadas no próprio site): nítido em qualquer tela e adaptado ao tema escuro.
+- Categorias em lista única, agrupadas por letra, no mesmo padrão no celular e no computador.
 - Tema claro/escuro com as cores do logo, que segue o modo do sistema e lembra a escolha do visitante.
-- 130 contatos e 79 categorias transcritos do catálogo original, com vários telefones e categorias por contato.
+- 131 contatos e 80 categorias transcritos do catálogo original, com vários telefones e categorias por contato.
 
 ---
 

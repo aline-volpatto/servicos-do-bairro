@@ -3,7 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { SITE } from '../config.js';
 import { categories, professionals } from '../data/index.js';
 import { SearchBar } from '../components/SearchBar.jsx';
-import { CategoryCard } from '../components/CategoryCard.jsx';
+import { CategoryList } from '../components/CategoryList.jsx';
+import { BrandLogo } from '../components/BrandLogo.jsx';
 import { ProfessionalList } from '../components/ProfessionalCard.jsx';
 import { searchProfessionals, validateSearchTerm } from '../utils/search.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
@@ -26,9 +27,7 @@ export function Home() {
     <>
       <header className="hero">
         <h1 className="hero__title">
-          <span className="hero__logo-wrap">
-            <img className="hero__logo" src={SITE.logo} alt={SITE.bairro} width="487" height="246" />
-          </span>
+          <BrandLogo />
           <span className="hero__heading">{SITE.titulo}</span>
         </h1>
         <p className="hero__subtitle">{SITE.subtitulo}</p>
@@ -53,11 +52,7 @@ export function Home() {
             Categorias
           </h2>
           {categories.length > 0 ? (
-            <ul className="category-grid">
-              {categories.map((c) => (
-                <CategoryCard key={c.slug} category={c} />
-              ))}
-            </ul>
+            <CategoryList categories={categories} />
           ) : (
             <p className="empty-state">Ainda não há profissionais cadastrados.</p>
           )}

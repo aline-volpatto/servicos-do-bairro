@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { SITE } from '../config.js';
 import { ThemeToggle } from './ThemeToggle.jsx';
 import { ScrollToTop } from './ScrollToTop.jsx';
+import { TreeMark } from './BrandLogo.jsx';
 
 export function Layout() {
   const isHome = useLocation().pathname === '/';
@@ -14,7 +15,7 @@ export function Layout() {
       <header className="topbar">
         {!isHome && (
           <Link className="topbar__brand" to="/">
-            <img src="/favicon.png" alt="" width="32" height="32" />
+            <TreeMark size={32} />
             <span>{SITE.nomeCurto}</span>
           </Link>
         )}

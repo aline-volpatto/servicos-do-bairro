@@ -16,19 +16,26 @@ function renderAt(path) {
 }
 
 describe('Página inicial', () => {
-  it('mostra o logo como título, a busca e as categorias em ordem alfabética', () => {
+  it('mostra o logo (em texto real) como título, a busca e as categorias em ordem alfabética', () => {
     renderAt('/');
     const h1 = screen.getByRole('heading', { level: 1 });
-    expect(within(h1).getByRole('img', { name: /Bosque da Mata/ })).toBeInTheDocument();
+    expect(h1).toHaveTextContent(/Parque Residencial\s*Bosque da Mata/i);
     expect(h1).toHaveTextContent('Lista de produtos e serviços');
     expect(screen.getByRole('searchbox', { name: /buscar serviço/i })).toBeInTheDocument();
 
     const section = screen.getByRole('region', { name: 'Categorias' });
-    const names = within(within(section).getByRole('list'))
+    const names = within(section)
       .getAllByRole('link')
-      .map((a) => a.querySelector('.category-card__name').textContent);
+      .map((a) => a.querySelector('.row__title').textContent);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'pt-BR')));
     expect(names[0]).toBe('Acupuntura');
+  });
+
+  it('separa as categorias por letra inicial', () => {
+    renderAt('/');
+    const letraA = screen.getByRole('region', { name: 'A' });
+    expect(within(letraA).getByRole('link', { name: /Acupuntura/ })).toBeInTheDocument();
+    expect(within(letraA).queryByRole('link', { name: /Banho e Tosa/ })).not.toBeInTheDocument();
   });
 
   it('alterna entre tema claro e escuro e lembra a escolha', async () => {
@@ -149,6 +156,16 @@ describe('Página do profissional', () => {
     await userEvent.click(screen.getByRole('link', { name: /Dirlei/ }));
     expect(screen.getByRole('heading', { level: 1, name: 'Dirlei' })).toBeInTheDocument();
   });
+});
+
+it('a Aline aparece como desenvolvedora de software, com WhatsApp', () => {
+  renderAt(`/profissional/${idOf('Aline Volpatto')}`);
+  expect(screen.getByRole('heading', { level: 1, name: 'Aline Volpatto' })).toBeInTheDocument();
+  expect(document.querySelector('.profile__category')).toHaveTextContent('Desenvolvimento de Software');
+  expect(screen.getByText('Automações, integrações e sistemas')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /WhatsApp com Aline Volpatto/ }).getAttribute('href')).toMatch(
+    /^https:\/\/wa\.me\/5551980480309/,
+  );
 });
 
 it('rota desconhecida mostra 404', () => {

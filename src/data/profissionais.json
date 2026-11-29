@@ -789,5 +789,12 @@
     "nome": "ZS Tech Instalações",
     "categorias": ["Elétrica / Eletricista"],
     "telefones": ["(48) 9 9100-7119"]
+  },
+  {
+    "id": "131",
+    "nome": "Aline Volpatto",
+    "categorias": ["Desenvolvimento de Software"],
+    "telefones": ["(51) 9 8048-0309"],
+    "descricao": "Automações, integrações e sistemas"
   }
 ]
