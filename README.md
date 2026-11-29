@@ -3,7 +3,7 @@
 [![CI](https://github.com/aline-volpatto/servicos-do-bairro/actions/workflows/ci.yml/badge.svg)](https://github.com/aline-volpatto/servicos-do-bairro/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-19-149eca)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff)
-![Testes](https://img.shields.io/badge/testes-221%20passando-2b8a3e)
+![Testes](https://img.shields.io/badge/testes-246%20passando-2b8a3e)
 ![Feito com agentes de IA](https://img.shields.io/badge/feito%20com-agentes%20de%20IA-275a36)
 
 Catálogo de produtos e serviços oferecidos por moradores do **Parque Residencial Bosque da Mata** e do **BR Felice**
@@ -17,7 +17,8 @@ por WhatsApp ou telefone.
 | ![Página inicial](docs/imagens/inicio-claro.png) | ![Página do profissional](docs/imagens/profissional-claro.png) | ![Busca](docs/imagens/busca-escuro.png) | ![Telefone fixo](docs/imagens/profissional-fixo-escuro.png) |
 
 ## Funcionalidades
-- Busca por nome, categoria ou descrição, sem diferenciar acentos nem maiúsculas, com validação acessível.
+- Busca por serviço, produto ou nome, sem diferenciar acentos, maiúsculas ou plural, e com várias palavras ("bolo de aniversário").
+- Palavras-chave ocultas (`src/data/palavras-chave.json`): quem busca "pães" encontra a padaria e quem busca "dentista" encontra as clínicas, sem poluir a tela.
 - Sem busca, mostra as categorias em ordem alfabética, com a quantidade de profissionais em cada uma.
 - Página do profissional com cada telefone escrito por extenso:
   - **celular:** ícone do WhatsApp, que abre a conversa direto, e ícone de ligar;
@@ -25,7 +26,7 @@ por WhatsApp ou telefone.
 - Logo redesenhado em SVG + tipografia (Cinzel e Marcellus, hospedadas no próprio site): nítido em qualquer tela e adaptado ao tema escuro.
 - Categorias em lista única, agrupadas por letra, no mesmo padrão no celular e no computador.
 - Tema claro/escuro com as cores do logo, que segue o modo do sistema e lembra a escolha do visitante.
-- 131 contatos e 80 categorias transcritos do catálogo original, com vários telefones e categorias por contato.
+- 132 contatos e 80 categorias transcritos do catálogo original, com vários telefones e categorias por contato.
 
 ---
 
@@ -103,8 +104,11 @@ alterar esse arquivo, e a `main` está protegida. Na prática, só você publica
      **Celular** mostra o ícone do WhatsApp (abre a conversa direto) e o de ligar. **Fixo** mostra só o de ligar.
      Celular antigo sem o 9 (ex.: `(47) 9733-3240`) é corrigido sozinho.
    - `descricao` (opcional): aparece embaixo do nome e entra na busca (ex.: "Natura, Boticário e Eudora").
+   - `"palavrasChave"` (opcional, não aparece no site): termos extras para a busca, ex.: `["pão", "café"]`.
    - `"whatsapp": false` (opcional): esconde o WhatsApp de um celular que não usa o app.
    - Atenção às vírgulas: todo bloco termina com `},` **exceto o último**, que termina com `}`.
+   - **Palavras-chave por categoria:** em `src/data/palavras-chave.json`, a chave é o nome da categoria e a lista vale
+     para todos os profissionais dela, ex.: `"Clínica Dentária": ["dentista", "dente"]`. Nada disso aparece na tela.
 3. Clique em *Commit changes…* e escolha **"Create a new branch… and start a pull request"**.
 4. O CI valida o arquivo. Se algum cadastro estiver incompleto, com telefone inválido ou com id repetido, o teste
    `profissionais.json` aponta qual é. Com tudo verde, faça o merge e o Netlify publica em ~1 minuto.

@@ -1,5 +1,6 @@
 import rawProfessionals from './profissionais.json';
-import { prepareProfessionals, getCategories } from '../utils/professionals.js';
+import rawKeywords from './palavras-chave.json';
+import { prepareCategoryKeywords, prepareProfessionals, getCategories } from '../utils/professionals.js';
 
-export const professionals = prepareProfessionals(rawProfessionals);
+export const professionals = prepareProfessionals(rawProfessionals, prepareCategoryKeywords(rawKeywords));
 export const categories = getCategories(professionals);

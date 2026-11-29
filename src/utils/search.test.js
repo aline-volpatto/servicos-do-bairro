@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { searchProfessionals, validateSearchTerm, SEARCH_MAX_LENGTH } from './search.js';
-import { prepareProfessionals } from './professionals.js';
+import { searchProfessionals, stemWord, validateSearchTerm, SEARCH_MAX_LENGTH } from './search.js';
+import { prepareCategoryKeywords, prepareProfessionals } from './professionals.js';
 
 describe('validateSearchTerm', () => {
   it('vazio não é erro, só não busca', () => {
@@ -45,4 +45,59 @@ describe('searchProfessionals', () => {
     expect(searchProfessionals(list, 'boticario')[0].nome).toBe('Dolly');
   });
   it('termo vazio retorna lista vazia', () => expect(searchProfessionals(list, '')).toEqual([]));
+});
+
+describe('busca inteligente', () => {
+  const list = prepareProfessionals(
+    [
+      { id: '1', nome: 'Padaria do Bosque', categorias: ['Alimentação'], telefones: ['47992407136'], palavrasChave: ['pão'] },
+      { id: '2', nome: 'Oton Odontologia', categorias: ['Clínica Dentária'], telefones: ['48998650905'] },
+      { id: '3', nome: 'Volt Instalações', categorias: ['Elétrica / Eletricista'], telefones: ['48999991234'] },
+      { id: '4', nome: 'Casa di Vovó', categorias: ['Bolos e Doces'], telefones: ['47996042694'] },
+    ],
+    prepareCategoryKeywords({
+      _comentario: 'ignorado',
+      'Clínica Dentária': ['dentista'],
+      'Bolos e Doces': ['bolo', 'aniversário'],
+      Inválida: 'não é lista',
+    }),
+  );
+  const names = (term) => searchProfessionals(list, term).map((p) => p.nome);
+
+  it('palavra-chave do cadastro: "pães" e "pão" acham a padaria', () => {
+    expect(names('pães')).toEqual(['Padaria do Bosque']);
+    expect(names('pao')).toEqual(['Padaria do Bosque']);
+  });
+  it('palavra-chave da categoria: "dentista" acha a clínica', () => {
+    expect(names('dentistas')).toEqual(['Oton Odontologia']);
+  });
+  it('plural e singular se encontram', () => {
+    expect(names('eletricistas')).toEqual(['Volt Instalações']);
+    expect(names('instalação')).toEqual(['Volt Instalações']);
+  });
+  it('várias palavras: prefere quem tem todas, ignorando "de"', () => {
+    expect(names('bolo de aniversário')).toEqual(['Casa di Vovó']);
+  });
+  it('se ninguém tem todas as palavras, mostra quem tem alguma', () => {
+    expect(names('pão francês')).toEqual(['Padaria do Bosque']);
+    expect(names('bolo eletricista')).toEqual(['Casa di Vovó', 'Volt Instalações']);
+  });
+  it('nenhuma palavra combina: lista vazia', () => expect(names('astronauta')).toEqual([]));
+  it('começo da palavra continua funcionando', () => expect(names('odonto')).toEqual(['Oton Odontologia']));
+  it('só palavras vazias não buscam nada', () => expect(names('de da')).toEqual([]));
+});
+
+describe('stemWord', () => {
+  it.each([
+    ['paes', 'pao'],
+    ['pao', 'pao'],
+    ['instalacoes', 'instalacao'],
+    ['flores', 'flor'],
+    ['eletricistas', 'eletricista'],
+    ['maos', 'mao'],
+    ['imoveis', 'imovel'],
+    ['animais', 'animal'],
+    ['mais', 'mai'],
+    ['gas', 'gas'],
+  ])('%s -> %s', (input, expected) => expect(stemWord(input)).toBe(expected));
 });

@@ -197,3 +197,14 @@ it('rodapé mostra o crédito, os contatos da desenvolvedora e o copyright', () 
   }
   expect(footer).toHaveTextContent(`© ${new Date().getFullYear()} Aline Volpatto`);
 });
+
+it('busca "pães" encontra a padaria, sem mostrar as palavras-chave na tela', () => {
+  renderAt('/?q=pães');
+  expect(screen.getByRole('link', { name: /Padaria do Bosque/ })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Padaria do Bosque/ })).not.toHaveTextContent(/pão|confeitaria/i);
+});
+
+it('busca por sinônimo da categoria: "dentista"', () => {
+  renderAt('/?q=dentista');
+  expect(screen.getByRole('heading', { name: /4 resultados/ })).toBeInTheDocument();
+});

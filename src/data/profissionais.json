@@ -69,7 +69,8 @@
     "id": "12",
     "nome": "Authentic Hamburgueria",
     "categorias": ["Alimentação"],
-    "telefones": ["(48) 9 9682-6441"]
+    "telefones": ["(48) 9 9682-6441"],
+    "palavrasChave": ["hambúrguer", "lanche"]
   },
   {
     "id": "13",
@@ -155,7 +156,8 @@
     "id": "26",
     "nome": "Cookies do Niko",
     "categorias": ["Bolos e Doces"],
-    "telefones": ["(71) 98785-2897"]
+    "telefones": ["(71) 98785-2897"],
+    "palavrasChave": ["cookie", "biscoito"]
   },
   {
     "id": "27",
@@ -167,7 +169,8 @@
     "id": "28",
     "nome": "Croc Prime Salgados",
     "categorias": ["Alimentação"],
-    "telefones": ["(48) 9 9141-9521"]
+    "telefones": ["(48) 9 9141-9521"],
+    "palavrasChave": ["salgado", "coxinha", "festa"]
   },
   {
     "id": "29",
@@ -264,7 +267,8 @@
     "id": "44",
     "nome": "Flor em Casa Tijucas",
     "categorias": ["Cestas de Café"],
-    "telefones": ["(48) 9 9857-7137"]
+    "telefones": ["(48) 9 9857-7137"],
+    "palavrasChave": ["flores", "floricultura"]
   },
   {
     "id": "45",
@@ -282,7 +286,8 @@
     "id": "47",
     "nome": "Fulano & Fulana Lanches",
     "categorias": ["Alimentação"],
-    "telefones": ["(48) 9 9209-0692"]
+    "telefones": ["(48) 9 9209-0692"],
+    "palavrasChave": ["lanche", "xis", "hambúrguer"]
   },
   {
     "id": "48",
@@ -326,7 +331,8 @@
     "id": "54",
     "nome": "Hartmann Confeitaria",
     "categorias": ["Bolos e Doces"],
-    "telefones": ["(51) 9 9929-1385"]
+    "telefones": ["(51) 9 9929-1385"],
+    "palavrasChave": ["confeitaria", "torta"]
   },
   {
     "id": "55",
@@ -357,7 +363,8 @@
     "id": "59",
     "nome": "J Santos Elétrica e Hidráulica",
     "categorias": ["Elétrica / Eletricista"],
-    "telefones": ["(48) 9 9848-6801"]
+    "telefones": ["(48) 9 9848-6801"],
+    "palavrasChave": ["encanador", "hidráulica", "vazamento", "cano"]
   },
   {
     "id": "60",
@@ -520,7 +527,8 @@
     "id": "86",
     "nome": "Mercado Innocent",
     "categorias": ["Mercado"],
-    "telefones": ["(47) 9 9775-7226"]
+    "telefones": ["(47) 9 9775-7226"],
+    "palavrasChave": ["supermercado"]
   },
   {
     "id": "87",
@@ -581,7 +589,8 @@
     "id": "96",
     "nome": "Padaria do Bosque",
     "categorias": ["Alimentação"],
-    "telefones": ["(47) 9 9240-7136"]
+    "telefones": ["(47) 9 9240-7136"],
+    "palavrasChave": ["pão", "padaria", "café", "confeitaria"]
   },
   {
     "id": "97",
@@ -708,7 +717,8 @@
     "id": "117",
     "nome": "Sweet Donuts - Paula",
     "categorias": ["Alimentação", "Bolos e Doces"],
-    "telefones": ["(48) 9 9200-3136"]
+    "telefones": ["(48) 9 9200-3136"],
+    "palavrasChave": ["donut", "rosquinha"]
   },
   {
     "id": "118",
@@ -796,5 +806,11 @@
     "categorias": ["Desenvolvimento de Software"],
     "telefones": ["(51) 9 8048-0309"],
     "descricao": "Automações, integrações e sistemas"
+  },
+  {
+    "id": "132",
+    "nome": "Carlos",
+    "categorias": ["Jardinagem"],
+    "telefones": ["(47) 9 9601-8720"]
   }
 ]

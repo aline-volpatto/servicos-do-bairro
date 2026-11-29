@@ -1,7 +1,7 @@
 import { compareAlphabetically, normalizeText, slugify } from './text.js';
 import { normalizePhone } from './phone.js';
 
-const LIMITS = { name: 80, category: 40, description: 80, categories: 5, phones: 3 };
+const LIMITS = { name: 80, category: 40, description: 80, categories: 5, phones: 3, keyword: 40, keywords: 20 };
 
 function isText(value, maxLength) {
   return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= maxLength;
@@ -21,8 +21,23 @@ export function isValidProfessional(item) {
     isListOf(item.categorias, LIMITS.categories, (c) => isText(c, LIMITS.category)) &&
     isListOf(item.telefones, LIMITS.phones, (t) => normalizePhone(t) !== '') &&
     (item.descricao === undefined || isText(item.descricao, LIMITS.description)) &&
-    (item.whatsapp === undefined || typeof item.whatsapp === 'boolean')
+    (item.whatsapp === undefined || typeof item.whatsapp === 'boolean') &&
+    (item.palavrasChave === undefined || isKeywordList(item.palavrasChave))
   );
+}
+
+function isKeywordList(list) {
+  return isListOf(list, LIMITS.keywords, (k) => isText(k, LIMITS.keyword));
+}
+
+/**
+ * Valida o mapa de palavras-chave por categoria (src/data/palavras-chave.json).
+ * Chaves começando com "_" são comentários. Listas inválidas são ignoradas.
+ */
+export function prepareCategoryKeywords(rawMap) {
+  if (rawMap === null || typeof rawMap !== 'object' || Array.isArray(rawMap)) return new Map();
+  const entries = Object.entries(rawMap).filter(([key, list]) => !key.startsWith('_') && isKeywordList(list));
+  return new Map(entries.map(([category, list]) => [slugify(category), list.map((k) => k.trim())]));
 }
 
 function uniqueBy(list, getKey) {
@@ -35,26 +50,32 @@ function uniqueBy(list, getKey) {
   });
 }
 
-function toProfessional(raw) {
+function toProfessional(raw, categoryKeywords) {
+  const categorias = uniqueBy(
+    raw.categorias.map((nome) => ({ nome: nome.trim(), slug: slugify(nome) })),
+    (c) => c.slug,
+  );
   return {
     id: String(raw.id),
     nome: raw.nome.trim(),
     descricao: raw.descricao?.trim() ?? '',
-    categorias: uniqueBy(
-      raw.categorias.map((nome) => ({ nome: nome.trim(), slug: slugify(nome) })),
-      (c) => c.slug,
-    ),
+    categorias,
     telefones: uniqueBy(raw.telefones.map(normalizePhone), (t) => t),
     // whatsapp: false no JSON esconde o botão do WhatsApp mesmo sendo celular
     temWhatsApp: raw.whatsapp !== false,
+    // Só para a busca: nunca aparecem na tela.
+    palavrasChave: [
+      ...(raw.palavrasChave ?? []),
+      ...categorias.flatMap((c) => categoryKeywords.get(c.slug) ?? []),
+    ],
   };
 }
 
 /** Limpa, valida, remove ids repetidos e ordena (por nome) a lista de profissionais. */
-export function prepareProfessionals(rawList) {
+export function prepareProfessionals(rawList, categoryKeywords = new Map()) {
   if (!Array.isArray(rawList)) return [];
   const valid = uniqueBy(rawList.filter(isValidProfessional), (p) => String(p.id));
-  return valid.map(toProfessional).sort((a, b) => compareAlphabetically(a.nome, b.nome));
+  return valid.map((raw) => toProfessional(raw, categoryKeywords)).sort((a, b) => compareAlphabetically(a.nome, b.nome));
 }
 
 /** Categorias únicas em ordem alfabética, com contagem de profissionais. */
@@ -75,8 +96,8 @@ export const findById = (professionals, id) => professionals.find((p) => p.id ==
 export const findByCategory = (professionals, slug) =>
   professionals.filter((p) => p.categorias.some((c) => c.slug === slug));
 
-/** Texto pesquisável: nome, descrição e categorias, sem acentos. */
+/** Texto pesquisável: nome, descrição, categorias e palavras-chave ocultas, sem acentos. */
 export const searchableText = (p) =>
-  normalizeText([p.nome, p.descricao, ...p.categorias.map((c) => c.nome)].join(' '));
+  normalizeText([p.nome, p.descricao, ...p.categorias.map((c) => c.nome), ...(p.palavrasChave ?? [])].join(' '));
 
 export const categoryNames = (p) => p.categorias.map((c) => c.nome).join(' · ');

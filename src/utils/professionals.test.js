@@ -5,6 +5,7 @@ import {
   findById,
   getCategories,
   isValidProfessional,
+  prepareCategoryKeywords,
   prepareProfessionals,
 } from './professionals.js';
 
@@ -78,4 +79,23 @@ it('findById', () => {
   const list = prepareProfessionals([valid]);
   expect(findById(list, '1').nome).toBe('Zé');
   expect(findById(list, '99')).toBeNull();
+});
+
+describe('palavras-chave ocultas', () => {
+  it('aceita palavrasChave válidas e rejeita inválidas', () => {
+    expect(isValidProfessional({ ...valid, palavrasChave: ['pão'] })).toBe(true);
+    expect(isValidProfessional({ ...valid, palavrasChave: 'pão' })).toBe(false);
+    expect(isValidProfessional({ ...valid, palavrasChave: ['x'.repeat(41)] })).toBe(false);
+  });
+  it('junta as do cadastro com as da categoria', () => {
+    const [p] = prepareProfessionals(
+      [{ ...valid, palavrasChave: ['reforma'] }],
+      prepareCategoryKeywords({ Pedreiro: ['obra'] }),
+    );
+    expect(p.palavrasChave).toEqual(['reforma', 'obra']);
+  });
+  it('mapa inválido vira vazio', () => {
+    expect(prepareCategoryKeywords(null).size).toBe(0);
+    expect(prepareCategoryKeywords(['a']).size).toBe(0);
+  });
 });
