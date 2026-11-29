@@ -3,6 +3,9 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes } from './App.jsx';
+import { professionals } from './data/index.js';
+
+const idOf = (nome) => professionals.find((p) => p.nome === nome).id;
 
 function renderAt(path) {
   return render(
@@ -23,15 +26,14 @@ describe('Página inicial', () => {
     const section = screen.getByRole('region', { name: 'Categorias' });
     const names = within(within(section).getByRole('list'))
       .getAllByRole('link')
-      .map((a) => a.textContent.replace(/\d+ profissiona(l|is)$/, '').slice(1));
+      .map((a) => a.querySelector('.category-card__name').textContent);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'pt-BR')));
-    expect(names[0]).toBe('Aulas particulares');
+    expect(names[0]).toBe('Acupuntura');
   });
 
   it('alterna entre tema claro e escuro e lembra a escolha', async () => {
     renderAt('/');
-    const toggle = screen.getByRole('button', { name: /tema escuro/i });
-    await userEvent.click(toggle);
+    await userEvent.click(screen.getByRole('button', { name: /tema escuro/i }));
     expect(document.documentElement.dataset.theme).toBe('escuro');
     expect(localStorage.getItem('tema')).toBe('escuro');
     await userEvent.click(screen.getByRole('button', { name: /tema claro/i }));
@@ -40,10 +42,15 @@ describe('Página inicial', () => {
 
   it('busca filtra profissionais e esconde as categorias', async () => {
     renderAt('/');
-    await userEvent.type(screen.getByRole('searchbox'), 'eletric');
-    expect(screen.getByRole('heading', { name: /2 resultados/ })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Carlos Souza/ })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Categorias' })).not.toBeInTheDocument();
+    await userEvent.type(screen.getByRole('searchbox'), 'toldomar');
+    expect(screen.getByRole('heading', { name: /1 resultado/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Toldomar/ })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Categorias' })).not.toBeInTheDocument();
+  });
+
+  it('busca pela marca revendida', async () => {
+    renderAt('/?q=mary kay');
+    expect(screen.getByRole('link', { name: /Patricia/ })).toBeInTheDocument();
   });
 
   it('mostra erro de validação para caracteres inválidos', async () => {
@@ -54,7 +61,18 @@ describe('Página inicial', () => {
     expect(input).toHaveAttribute('aria-invalid', 'true');
   });
 
-  it('mostra estado vazio quando nada é encontrado', async () => {
+  it('valida também o termo que chega pela URL', () => {
+    renderAt('/?q=%3Cscript%3E');
+    expect(screen.getByText(/apenas letras/)).toBeInTheDocument();
+    expect(document.querySelector('script')).toBeNull();
+  });
+
+  it('avisa quando o termo da URL passa do limite', () => {
+    renderAt(`/?q=${'a'.repeat(60)}`);
+    expect(screen.getByText(/no máximo/)).toBeInTheDocument();
+  });
+
+  it('mostra estado vazio quando nada é encontrado', () => {
     renderAt('/?q=astronauta');
     expect(screen.getByText(/Nenhum profissional encontrado/)).toBeInTheDocument();
   });
@@ -67,13 +85,18 @@ describe('Página inicial', () => {
 
 describe('Página de categoria', () => {
   it('lista os profissionais da categoria', () => {
-    renderAt('/categoria/diarista');
-    expect(screen.getByRole('heading', { level: 1, name: 'Diarista' })).toBeInTheDocument();
+    renderAt('/categoria/serralheria');
+    expect(screen.getByRole('heading', { level: 1, name: 'Serralheria' })).toBeInTheDocument();
     const list = screen.getByRole('list');
-    expect(within(list).getByRole('link', { name: /Maria Lima/ })).toBeInTheDocument();
-    expect(within(list).getByRole('link', { name: /Bruna Oliveira/ })).toBeInTheDocument();
-    expect(within(list).getAllByRole('link')).toHaveLength(2);
+    expect(within(list).getByRole('link', { name: /Toldomar/ })).toBeInTheDocument();
+    expect(within(list).getByRole('link', { name: /Dirlei/ })).toBeInTheDocument();
   });
+
+  it('quem tem duas categorias aparece nas duas', () => {
+    renderAt('/categoria/toldos');
+    expect(screen.getByRole('link', { name: /Toldomar/ })).toBeInTheDocument();
+  });
+
   it('categoria inexistente mostra aviso', () => {
     renderAt('/categoria/nao-existe');
     expect(screen.getByText(/categoria não existe/)).toBeInTheDocument();
@@ -81,32 +104,50 @@ describe('Página de categoria', () => {
 });
 
 describe('Página do profissional', () => {
-  it('mostra nome, telefone escrito e link do WhatsApp seguro', () => {
-    renderAt('/profissional/1');
-    expect(screen.getByRole('heading', { level: 1, name: 'Carlos Souza' })).toBeInTheDocument();
-    expect(screen.getByText('(48) 99999-1234')).toBeInTheDocument();
-    const wa = screen.getByRole('link', { name: /WhatsApp/ });
-    expect(wa.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/5548999991234\?text=/);
+  it('celular: número escrito + ícone do WhatsApp (conversa direta) + ícone de ligar', () => {
+    renderAt(`/profissional/${idOf('Toldomar')}`);
+    expect(screen.getByRole('heading', { level: 1, name: 'Toldomar' })).toBeInTheDocument();
+    expect(screen.getByText('(48) 99620-5637')).toBeInTheDocument();
+
+    const wa = screen.getByRole('link', { name: /WhatsApp com Toldomar/ });
+    expect(wa.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/5548996205637\?text=/);
     expect(wa).toHaveAttribute('target', '_blank');
     expect(wa).toHaveAttribute('rel', 'noopener noreferrer');
-    expect(screen.getByRole('link', { name: /Ligar/ })).toHaveAttribute('href', 'tel:+5548999991234');
+    expect(screen.getByRole('link', { name: /Ligar para Toldomar/ })).toHaveAttribute('href', 'tel:+5548996205637');
   });
 
-  it('telefone fixo não mostra botão de WhatsApp', () => {
-    renderAt('/profissional/10');
-    expect(screen.getByText('(48) 3265-0123')).toBeInTheDocument();
+  it('telefone fixo: só o ícone de ligar, sem WhatsApp', () => {
+    renderAt(`/profissional/${idOf('Aroma Lavanderia')}`);
+    expect(screen.getByText('(48) 3263-0914')).toBeInTheDocument();
+    expect(screen.getByText('Telefone fixo')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /WhatsApp/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Ligar para Aroma Lavanderia/ })).toHaveAttribute(
+      'href',
+      'tel:+554832630914',
+    );
+  });
+
+  it('vários telefones: um par de ícones para cada número', () => {
+    renderAt(`/profissional/${idOf('RS Veículos')}`);
+    expect(screen.getByRole('heading', { name: 'Telefones' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /WhatsApp/ })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: /Ligar/ })).toHaveLength(2);
+  });
+
+  it('celular antigo sem o 9 é corrigido no link', () => {
+    renderAt(`/profissional/${idOf('Social Pet Agropecuária')}`);
+    expect(screen.getByText('(47) 99733-3240')).toBeInTheDocument();
   });
 
   it('id inexistente mostra aviso', () => {
-    renderAt('/profissional/999');
+    renderAt('/profissional/999999');
     expect(screen.getByText(/não foi encontrado/)).toBeInTheDocument();
   });
 
   it('clicar no card abre o perfil', async () => {
-    renderAt('/categoria/eletricista');
-    await userEvent.click(screen.getByRole('link', { name: /João Pereira/ }));
-    expect(screen.getByRole('heading', { level: 1, name: 'João Pereira' })).toBeInTheDocument();
+    renderAt('/categoria/serralheria');
+    await userEvent.click(screen.getByRole('link', { name: /Dirlei/ }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Dirlei' })).toBeInTheDocument();
   });
 });
 

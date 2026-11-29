@@ -1,11 +1,10 @@
 import { useParams } from 'react-router-dom';
 import { professionals } from '../data/index.js';
-import { findById } from '../utils/professionals.js';
-import { formatPhone, isMobilePhone, toTelLink, toWhatsAppLink } from '../utils/phone.js';
+import { categoryNames, findById } from '../utils/professionals.js';
 import { SITE } from '../config.js';
 import { Avatar } from '../components/Avatar.jsx';
 import { BackLink } from '../components/Layout.jsx';
-import { ChatIcon, PhoneIcon } from '../components/Icons.jsx';
+import { PhoneItem } from '../components/PhoneItem.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { NotFound } from './NotFound.jsx';
 
@@ -16,46 +15,28 @@ export function ProfessionalPage() {
 
   if (!professional) return <NotFound message="Esse profissional não foi encontrado." />;
 
-  const phone = formatPhone(professional.telefone);
-  const whatsApp = isMobilePhone(professional.telefone)
-    ? toWhatsAppLink(professional.telefone, SITE.mensagemWhatsApp)
-    : null;
-  const tel = toTelLink(professional.telefone);
-
+  const [mainCategory] = professional.categorias;
   return (
     <>
-      <BackLink to={`/categoria/${professional.categoriaSlug}`}>{professional.categoria}</BackLink>
+      <BackLink to={`/categoria/${mainCategory.slug}`}>{mainCategory.nome}</BackLink>
       <article className="profile">
         <Avatar name={professional.nome} size="large" />
         <h1 className="profile__name">{professional.nome}</h1>
-        <p className="profile__category">{professional.categoria}</p>
+        <p className="profile__category">{categoryNames(professional)}</p>
+        {professional.descricao && <p className="profile__description">{professional.descricao}</p>}
 
-        <dl className="profile__details">
-          <div className="profile__row">
-            <dt>Telefone</dt>
-            <dd className="profile__phone">{phone}</dd>
-          </div>
-        </dl>
-
-        <div className="profile__actions">
-          {whatsApp && (
-            <a
-              className="button button--whatsapp"
-              href={whatsApp}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <ChatIcon /> Conversar no WhatsApp
-              <span className="sr-only"> com {professional.nome} (abre em nova aba)</span>
-            </a>
-          )}
-          {tel && (
-            <a className="button button--secondary" href={tel}>
-              <PhoneIcon /> Ligar
-              <span className="sr-only"> para {professional.nome}</span>
-            </a>
-          )}
-        </div>
+        <h2 className="profile__section-title">{professional.telefones.length > 1 ? 'Telefones' : 'Telefone'}</h2>
+        <ul className="phone-list">
+          {professional.telefones.map((phone) => (
+            <PhoneItem
+              key={phone}
+              phone={phone}
+              name={professional.nome}
+              whatsAppMessage={SITE.mensagemWhatsApp}
+              allowWhatsApp={professional.temWhatsApp}
+            />
+          ))}
+        </ul>
       </article>
     </>
   );

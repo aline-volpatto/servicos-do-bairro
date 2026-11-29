@@ -1,7 +1,7 @@
 # Serviços do Bairro — regras do projeto
 
 Site estático (React + Vite) para moradores consultarem serviços oferecidos por outros moradores.
-Deploy: Netlify (`netlify.toml`). Dados: `src/data/profissionais.json`.
+Deploy: Netlify (`netlify.toml`). Dados: `src/data/profissionais.json` (nome, categorias[], telefones[], descricao?, whatsapp?).
 
 ## Comandos
 - `npm ci` · `npm run dev` · `npm test` · `npm run lint` · `npm run build`

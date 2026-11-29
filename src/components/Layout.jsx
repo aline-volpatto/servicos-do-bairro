@@ -28,7 +28,8 @@ export function Layout() {
           {SITE.titulo} · {SITE.bairro}
         </p>
         <p className="footer__note">
-          Informações fornecidas pelos próprios moradores. Combine os detalhes diretamente com o profissional.
+          Contatos exclusivamente de empreendedores residentes no BR Felice e no Bosque da Mata. Combine os detalhes
+          diretamente com o profissional.
         </p>
       </footer>
     </>

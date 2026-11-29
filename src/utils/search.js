@@ -1,4 +1,5 @@
 import { normalizeText } from './text.js';
+import { searchableText } from './professionals.js';
 
 export const SEARCH_MIN_LENGTH = 2;
 export const SEARCH_MAX_LENGTH = 50;
@@ -10,7 +11,10 @@ const ALLOWED_PATTERN = /^[\p{L}\p{N}\s'-]*$/u;
  * value é o termo limpo (sem espaços extras), pronto para filtrar.
  */
 export function validateSearchTerm(raw) {
-  const value = String(raw ?? '').replace(/\s+/g, ' ').trim();
+  const value = String(raw ?? '')
+    .normalize('NFC') // acentos digitados como caractere composto viram uma letra só
+    .replace(/\s+/g, ' ')
+    .trim();
 
   if (value.length === 0) return { valid: false, value, error: '' };
   if (value.length > SEARCH_MAX_LENGTH) {
@@ -25,11 +29,9 @@ export function validateSearchTerm(raw) {
   return { valid: true, value, error: '' };
 }
 
-/** Filtra profissionais por nome ou categoria (ignora acentos e maiúsculas). */
+/** Filtra por nome, descrição ou categoria (ignora acentos e maiúsculas). */
 export function searchProfessionals(professionals, term) {
   const query = normalizeText(term);
   if (!query) return [];
-  return professionals.filter(
-    (p) => normalizeText(p.nome).includes(query) || normalizeText(p.categoria).includes(query),
-  );
+  return professionals.filter((p) => searchableText(p).includes(query));
 }

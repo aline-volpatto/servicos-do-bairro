@@ -438,83 +438,101 @@ a {
   color: var(--color-muted);
 }
 
-.profile__details {
-  margin: 1.5rem 0;
+.profile__description {
+  margin: 0.5rem 0 0;
+  font-weight: 600;
 }
 
-.profile__row {
-  padding: 1rem;
-  background: var(--color-bg);
-  border-radius: var(--radius);
-}
-
-.profile__row dt {
+.profile__section-title {
+  margin: 1.75rem 0 0.75rem;
   font-size: 0.9375rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--color-muted);
 }
 
-.profile__row dd {
-  margin: 0.2rem 0 0;
+.phone-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  text-align: left;
 }
 
-.profile__phone {
-  font-size: 1.4rem;
+.phone-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+}
+
+.phone-item__number {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.phone-item__type {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+.phone-item__digits {
+  font-size: 1.3rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   user-select: all;
 }
 
-.profile__actions {
-  display: grid;
-  gap: 0.75rem;
+.phone-item__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  min-height: 52px;
-  padding: 0.75rem 1.25rem;
-  border-radius: 999px;
-  font-weight: 650;
-  font-size: 1rem;
-  text-align: center;
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   text-decoration: none;
   transition: background-color 0.15s ease;
 }
 
-.button svg {
-  flex-shrink: 0;
-}
-
-@media (max-width: 360px) {
-  .button {
-    gap: 0.4rem;
-    padding-inline: 1rem;
-    font-size: 0.95rem;
-  }
-}
-
-.button--whatsapp {
-  color: #fff;
+.icon-button--whatsapp {
+  color: #ffffff;
   background: var(--color-whatsapp);
 }
 
-.button--whatsapp:hover {
+.icon-button--whatsapp:hover {
   background: var(--color-whatsapp-hover);
 }
 
-.button--secondary {
+.icon-button--call {
   color: var(--color-primary);
   background: var(--color-surface);
   border: 2px solid var(--color-primary);
 }
 
-.button--secondary:hover {
+.icon-button--call:hover {
   background: var(--color-primary-soft);
+}
+
+@media (max-width: 360px) {
+  .phone-item__digits {
+    font-size: 1.1rem;
+  }
+
+  .icon-button {
+    width: 46px;
+    height: 46px;
+  }
 }
 
 /* ---------- Rodapé ---------- */

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ChevronIcon } from './Icons.jsx';
 import { Avatar } from './Avatar.jsx';
+import { categoryNames } from '../utils/professionals.js';
 
 export function ProfessionalCard({ professional }) {
   return (
@@ -9,7 +10,9 @@ export function ProfessionalCard({ professional }) {
         <Avatar name={professional.nome} />
         <span className="professional-card__info">
           <span className="professional-card__name">{professional.nome}</span>
-          <span className="professional-card__category">{professional.categoria}</span>
+          <span className="professional-card__category">
+            {professional.descricao ? `${categoryNames(professional)} · ${professional.descricao}` : categoryNames(professional)}
+          </span>
         </span>
         <ChevronIcon className="professional-card__chevron" />
       </Link>

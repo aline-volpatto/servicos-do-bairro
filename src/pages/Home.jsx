@@ -5,14 +5,14 @@ import { categories, professionals } from '../data/index.js';
 import { SearchBar } from '../components/SearchBar.jsx';
 import { CategoryCard } from '../components/CategoryCard.jsx';
 import { ProfessionalList } from '../components/ProfessionalCard.jsx';
-import { searchProfessionals, validateSearchTerm, SEARCH_MAX_LENGTH } from '../utils/search.js';
+import { searchProfessionals, validateSearchTerm } from '../utils/search.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { pluralize } from '../utils/text.js';
 
 export function Home() {
   useDocumentTitle('');
   const [searchParams, setSearchParams] = useSearchParams();
-  const query = (searchParams.get('q') ?? '').slice(0, SEARCH_MAX_LENGTH);
+  const query = searchParams.get('q') ?? '';
   const { valid, value, error } = validateSearchTerm(query);
 
   const results = useMemo(() => (valid ? searchProfessionals(professionals, value) : []), [valid, value]);

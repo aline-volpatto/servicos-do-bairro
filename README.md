@@ -21,13 +21,24 @@ alterar esse arquivo, e a `main` está protegida. Na prática, só você publica
 
 ### Opção 1: pelo site do GitHub (sem instalar nada)
 1. Abra `src/data/profissionais.json` no GitHub e clique no lápis (✏️ *Edit this file*).
-2. Copie um bloco existente e cole no final da lista, trocando os dados:
+2. Copie um bloco existente e cole antes do `]` final, trocando os dados:
    ```json
-   { "id": "11", "nome": "Nome do Profissional", "categoria": "Eletricista", "telefone": "48999990000" }
+   {
+     "id": "131",
+     "nome": "Nome do Profissional ou Empresa",
+     "categorias": ["Eletricista"],
+     "telefones": ["(48) 9 9999-0000"],
+     "descricao": "Opcional: marca, especialidade..."
+   }
    ```
-   - `id`: um número que ainda não foi usado (o próximo da sequência).
-   - `categoria`: escreva igual às já existentes para agrupar (ex.: "Diarista"). Uma categoria nova aparece sozinha na página inicial, já em ordem alfabética.
-   - `telefone`: DDD + número, com ou sem pontuação. Celular (11 dígitos) mostra o botão do WhatsApp; fixo (10 dígitos) mostra só "Ligar".
+   - `id`: um número que ainda não foi usado (o maior + 1).
+   - `categorias`: escreva igual às já existentes para agrupar. Pode ter mais de uma: `["Toldos", "Serralheria"]`.
+     Uma categoria nova aparece sozinha na página inicial, já em ordem alfabética.
+   - `telefones`: do jeito que vier, com ou sem pontuação. Pode ter até 3: `["(47) 9 9922-6400", "(48) 9 9816-3568"]`.
+     **Celular** mostra o ícone do WhatsApp (abre a conversa direto) e o de ligar. **Fixo** mostra só o de ligar.
+     Celular antigo sem o 9 (ex.: `(47) 9733-3240`) é corrigido sozinho.
+   - `descricao` (opcional): aparece embaixo do nome e entra na busca (ex.: "Natura, Boticário e Eudora").
+   - `"whatsapp": false` (opcional): esconde o WhatsApp de um celular que não usa o app.
    - Atenção às vírgulas: todo bloco termina com `},` **exceto o último**, que termina com `}`.
 3. Clique em *Commit changes…* e escolha **"Create a new branch… and start a pull request"**.
 4. O CI valida o arquivo. Se algum cadastro estiver incompleto, com telefone inválido ou com id repetido, o teste
