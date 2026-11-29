@@ -107,13 +107,13 @@ alterar esse arquivo, e a `main` está protegida. Na prática, só você publica
 4. O CI valida o arquivo. Se algum cadastro estiver incompleto, com telefone inválido ou com id repetido, o teste
    `profissionais.json` aponta qual é. Com tudo verde, faça o merge e o Netlify publica em ~1 minuto.
 
-### Opção 2: pedir ao agente
-Abra uma issue com a label `agente`, por exemplo: *"Adicionar Joana Silva, Confeiteira, (48) 99123-4567"*.
-O agente desenvolvedor cria a branch, edita o JSON, roda os testes e abre o PR. Você só aprova e faz o merge.
+### Opção 2: pedir aos agentes no VS Code
+No painel do Claude Code: `/tarefa adicionar Joana Silva, Confeiteira, (48) 99123-4567`.
+Os agentes criam a branch, editam o JSON, rodam os testes e fazem o commit. Você faz push e PR pelo GitHub Desktop.
 
 ---
 
-## Agentes (GitHub + Claude Code)
+## Agentes (VS Code + Claude Code)
 
 | Agente | Arquivo | Papel |
 |---|---|---|
@@ -122,23 +122,20 @@ O agente desenvolvedor cria a branch, edita o JSON, roda os testes e abre o PR. 
 | seguranca | `.claude/agents/seguranca.md` | Roda testes, `npm audit`, testa a validação de formulário e entradas maliciosas, confere headers |
 | revisor | `.claude/agents/revisor.md` | Boas práticas, qualidade e cobertura dos testes; dá o veredito |
 
-**Fluxo:** issue com label `agente` ou comentário `@claude ...` → o desenvolvedor trabalha em modo automático
-numa branch e abre o PR (`claude-agentes.yml`) → segurança, UX/UI e revisor comentam o PR (`claude-revisao.yml`)
-→ o CI roda (`ci.yml`) → **você aprova e faz o merge**.
+**Como usar:** abra a pasta no VS Code → painel do Claude Code → modo **Auto** (clique no indicador de modo, embaixo da
+caixa de mensagem) → `/tarefa <o que você quer>`. Os 4 agentes trabalham em sequência e deixam uma branch com commits.
 
-### Configuração (uma vez só)
-1. **Claude GitHub App:** instale em https://github.com/apps/claude e dê acesso a este repositório.
-2. **Token:** no terminal, rode `claude setup-token` e salve o resultado em
-   *Settings → Secrets and variables → Actions* como `CLAUDE_CODE_OAUTH_TOKEN`.
-   Se preferir usar uma chave da API, salve como `ANTHROPIC_API_KEY` e troque a linha `claude_code_oauth_token`
-   por `anthropic_api_key` nos dois workflows.
-3. **Proteção da `main`** (é isso que garante que só você faz o merge): *Settings → Branches → Add rule* para `main`:
-   - ✅ Require a pull request before merging → Require approvals (1) → Require review from Code Owners
-   - ✅ Require status checks to pass → `check` (CI)
-   - ✅ Block force pushes · ✅ Do not allow bypassing the above settings
-4. Crie a label `agente` em *Issues → Labels*.
+**O que os agentes podem e não podem fazer** (`.claude/settings.json`): podem rodar npm, testes, criar branch e commitar.
+Não podem dar `push`, `merge`, `rebase`, `reset --hard`, usar `gh` nem ler `.env`. O caminho até a `main` é sempre seu:
 
----
+**GitHub Desktop:** *Push origin* → *Create Pull Request* → o CI roda no GitHub → você faz o **merge** → o Netlify publica.
+
+### Proteção da `main` (recomendado)
+*Settings → Branches → Add rule* para `main`: ✅ Require a pull request before merging · ✅ Require status checks to
+pass (`check`) · ✅ Block force pushes. Assim nem por engano alguém publica sem passar pelos testes.
+
+> Opcional: em `docs/workflows-opcionais/` estão workflows para rodar os mesmos agentes direto no GitHub (issues e PRs).
+> Para ativar, mova-os para `.github/workflows/` e cadastre o secret `CLAUDE_CODE_OAUTH_TOKEN`.
 
 ## Deploy no Netlify
 1. *Add new site → Import an existing project → GitHub* → escolha o repositório.

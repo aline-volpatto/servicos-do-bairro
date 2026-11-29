@@ -7,11 +7,13 @@ Deploy: Netlify (`netlify.toml`). Dados: `src/data/profissionais.json` (nome, ca
 - `npm ci` · `npm run dev` · `npm test` · `npm run lint` · `npm run build`
 - `npm run check` roda lint + testes + build. **Nada é entregue sem `npm run check` passando.**
 
-## Fluxo de trabalho dos agentes
-1. **desenvolvedor** implementa em uma branch `feat/...` ou `fix/...` e abre um Pull Request.
-2. **ux-ui**, **seguranca** e **revisor** analisam o PR e comentam.
-3. A **merge na `main` é feita apenas pela Aline**, depois de aprovar o PR. Agentes nunca fazem merge,
-   nunca dão push direto na `main` e nunca usam `--force`.
+## Fluxo de trabalho dos agentes (VS Code + GitHub Desktop)
+Os agentes rodam localmente pelo Claude Code no VS Code. Atalho: `/tarefa <pedido>`.
+1. **desenvolvedor** cria a branch `feat/...`, `fix/...` ou `dados/...`, implementa e testa.
+2. **ux-ui** ajusta a interface quando necessário.
+3. **seguranca** e **revisor** auditam; o que for apontado é corrigido antes do commit.
+4. Os agentes fazem **commit** e param. **Push, Pull Request e merge são feitos pela Aline** no GitHub Desktop
+   e no GitHub. Agentes nunca dão push, nunca fazem merge, rebase ou `--force` (bloqueado em `.claude/settings.json`).
 
 ## Regras de código
 - Clean code: funções pequenas, nomes claros em inglês no código, textos de interface em português.
