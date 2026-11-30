@@ -3,7 +3,7 @@
 [![CI](https://github.com/aline-volpatto/servicos-do-bairro/actions/workflows/ci.yml/badge.svg)](https://github.com/aline-volpatto/servicos-do-bairro/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-19-149eca)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff)
-![Testes](https://img.shields.io/badge/testes-246%20passando-2b8a3e)
+![Testes](https://img.shields.io/badge/testes-256%20passando-2b8a3e)
 ![Feito com agentes de IA](https://img.shields.io/badge/feito%20com-agentes%20de%20IA-275a36)
 
 Catálogo de produtos e serviços oferecidos por moradores do **Parque Residencial Bosque da Mata** e do **BR Felice**
@@ -25,6 +25,7 @@ por WhatsApp ou telefone.
   - **fixo:** só o ícone de ligar.
 - Logo redesenhado em SVG + tipografia (Cinzel e Marcellus, hospedadas no próprio site): nítido em qualquer tela e adaptado ao tema escuro.
 - Categorias em lista única, agrupadas por letra, no mesmo padrão no celular e no computador.
+- **SEO:** cada página é pré-renderizada no build (HTML pronto com título, descrição, Open Graph e dados estruturados), com `sitemap.xml`, `robots.txt` e 404 real. Lighthouse: SEO 100, acessibilidade 100, boas práticas 100.
 - Tema claro/escuro com as cores do logo, que segue o modo do sistema e lembra a escolha do visitante.
 - 132 contatos e 80 categorias transcritos do catálogo original, com vários telefones e categorias por contato.
 
@@ -64,9 +65,12 @@ Cada commit tem o trailer `Co-Authored-By: Claude`, então a autoria da IA fica 
 ### Decisões técnicas
 - **Site estático, sem backend:** os dados são um JSON versionado. Só quem tem acesso ao repositório consegue
   publicar, e todo cadastro passa pelos testes antes do deploy.
+- **Pré-renderização (SSG) sem framework extra:** o `npm run build` gera o app, renderiza cada rota com
+  `react-dom/server` (`src/entry-server.jsx` + `scripts/prerender.mjs`) e grava um HTML por página, mais o
+  `sitemap.xml` e o `robots.txt`. No navegador, o React apenas hidrata. Novos cadastros entram no sitemap sozinhos.
 - **Segurança por padrão:** CSP sem scripts inline (por isso o tema é aplicado por `theme-init.js`),
-  links montados só com dígitos validados e cadastros inválidos descartados.
-- **Regras fora dos componentes:** `src/utils/` concentra validação, busca e formatação, com 100% de cobertura de linhas.
+  links montados só com dígitos validados, dados escapados no HTML gerado e cadastros inválidos descartados.
+- **Regras fora dos componentes:** `src/utils/` concentra validação, busca, SEO e formatação, com testes.
 
 **Stack:** React 19 · Vite · React Router · Vitest + Testing Library · ESLint · GitHub Actions · Netlify
 
@@ -156,6 +160,7 @@ pass (`check`) · ✅ Block force pushes. Assim nem por engano alguém publica s
 - Sem `dangerouslySetInnerHTML`, sem scripts inline e sem dependências de terceiros em tempo de execução além de React.
 
 ## Personalização
+- Endereço do site, cidade e se as páginas dos profissionais aparecem no Google (`indexarProfissionais`): `src/config.js`
 - Textos e nome do bairro: `src/config.js`
 - Logo: `public/logo-bosque-da-mata.png` · ícone: `public/favicon.png`
 - Cores dos temas: variáveis no topo de `src/styles.css`

@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
-import { SITE } from '../config.js';
 
+/** Atualiza o título da aba ao navegar dentro do site (o pré-render já entrega o título certo no HTML). */
 export function useDocumentTitle(title) {
   useEffect(() => {
-    const base = `${SITE.nomeCurto} · Produtos e Serviços`;
-    document.title = title ? `${title} · ${base}` : base;
+    if (title) document.title = title;
   }, [title]);
 }

@@ -8,10 +8,11 @@ import { BrandLogo } from '../components/BrandLogo.jsx';
 import { ProfessionalList } from '../components/ProfessionalCard.jsx';
 import { searchProfessionals, validateSearchTerm } from '../utils/search.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
+import { homeMeta } from '../utils/seo.js';
 import { pluralize } from '../utils/text.js';
 
 export function Home() {
-  useDocumentTitle('');
+  useDocumentTitle(homeMeta().title);
   const [searchParams, setSearchParams] = useSearchParams();
   const urlQuery = searchParams.get('q') ?? '';
   // O campo tem estado próprio; a URL só acompanha. Assim nenhuma letra se perde

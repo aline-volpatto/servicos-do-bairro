@@ -4,13 +4,14 @@ import { findByCategory } from '../utils/professionals.js';
 import { BackLink } from '../components/Layout.jsx';
 import { ProfessionalList } from '../components/ProfessionalCard.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
+import { categoryMeta, notFoundMeta } from '../utils/seo.js';
 import { NotFound } from './NotFound.jsx';
 import { pluralize } from '../utils/text.js';
 
 export function CategoryPage() {
   const { slug } = useParams();
   const category = categories.find((c) => c.slug === slug);
-  useDocumentTitle(category?.nome ?? 'Categoria não encontrada');
+  useDocumentTitle(category ? categoryMeta(category).title : notFoundMeta().title);
 
   if (!category) return <NotFound message="Essa categoria não existe." />;
 

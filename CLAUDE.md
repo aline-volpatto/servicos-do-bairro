@@ -5,6 +5,7 @@ Deploy: Netlify (`netlify.toml`). Dados: `src/data/profissionais.json` (nome, ca
 
 ## Comandos
 - `npm ci` · `npm run dev` · `npm test` · `npm run lint` · `npm run build`
+- `npm run build` = build do app + build SSR + `scripts/prerender.mjs` (HTML por página, sitemap, robots, 404).
 - `npm run check` roda lint + testes + build. **Nada é entregue sem `npm run check` passando.**
 
 ## Fluxo de trabalho dos agentes (VS Code + GitHub Desktop)
@@ -16,6 +17,8 @@ Os agentes rodam localmente pelo Claude Code no VS Code. Atalho: `/tarefa <pedid
    e no GitHub. Agentes nunca dão push, nunca fazem merge, rebase ou `--force` (bloqueado em `.claude/settings.json`).
 
 ## Regras de código
+- Componentes precisam renderizar no servidor (pré-render): nada de `window`/`document`/`localStorage` durante o render,
+  só dentro de efeitos ou eventos. Metadados das páginas ficam em `src/utils/seo.js`.
 - Clean code: funções pequenas, nomes claros em inglês no código, textos de interface em português.
 - Lógica fora dos componentes: regras ficam em `src/utils/` e têm teste unitário.
 - Toda entrada de usuário e todo dado do JSON passa por validação (`utils/search.js`, `utils/professionals.js`).

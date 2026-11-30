@@ -5,11 +5,12 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# SPA: todas as rotas caem no index.html
+# Cada página já existe como HTML pré-renderizado (dist/categoria/..., dist/profissional/...).
+# Endereço que não existe recebe a página 404 com status 404 de verdade (bom para SEO).
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404
 
 [[headers]]
   for = "/*"

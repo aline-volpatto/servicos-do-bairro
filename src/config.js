@@ -1,5 +1,9 @@
 // Textos gerais do site. Para cadastrar profissionais, edite src/data/profissionais.json.
 export const SITE = {
+  url: 'https://servicosbosquedamata.netlify.app',
+  cidade: 'Tijucas/SC',
+  // false = páginas individuais dos profissionais ficam fora do Google (noindex)
+  indexarProfissionais: true,
   bairro: 'Parque Residencial Bosque da Mata',
   titulo: 'Lista de produtos e serviços',
   nomeCurto: 'Bosque da Mata',

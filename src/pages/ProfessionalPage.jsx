@@ -6,12 +6,13 @@ import { Avatar } from '../components/Avatar.jsx';
 import { BackLink } from '../components/Layout.jsx';
 import { PhoneItem } from '../components/PhoneItem.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
+import { notFoundMeta, professionalMeta } from '../utils/seo.js';
 import { NotFound } from './NotFound.jsx';
 
 export function ProfessionalPage() {
   const { id } = useParams();
   const professional = findById(professionals, id);
-  useDocumentTitle(professional?.nome ?? 'Profissional não encontrado');
+  useDocumentTitle(professional ? professionalMeta(professional).title : notFoundMeta().title);
 
   if (!professional) return <NotFound message="Esse profissional não foi encontrado." />;
 
